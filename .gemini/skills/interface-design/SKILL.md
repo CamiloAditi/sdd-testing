@@ -298,7 +298,7 @@ Dark interfaces have different needs. Shadows are less visible on dark backgroun
 
 ## Core design
 
-Validate all interfaces should follow the design palete and elements of `.interface-desing/DESIGN.md`
+Validate all interfaces should follow the design palete and elements of `.mock/placeholder/DESIGN.md`
 
 ---
 

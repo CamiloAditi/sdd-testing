@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Editorial | Precision Search</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#93f2f2",
+                    "surface-dim": "#d9dadb",
+                    "on-primary-container": "#c8daff",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#006b6b",
+                    "surface-tint": "#005db6",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-container": "#cfe6f2",
+                    "on-surface": "#191c1d",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#cfe6f2",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed-dim": "#76d6d5",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#c2c6d4",
+                    "surface-variant": "#e1e3e4",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#002020",
+                    "on-secondary-fixed": "#071e27",
+                    "on-surface-variant": "#424752",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#a9c7ff",
+                    "secondary": "#4c616c",
+                    "on-tertiary-container": "#8beaea",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b4cad6",
+                    "primary-container": "#005eb8",
+                    "surface-container-low": "#f3f4f5",
+                    "background": "#f8f9fa",
+                    "primary": "#00478d",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed": "#001b3d",
+                    "tertiary": "#005151",
+                    "inverse-primary": "#a9c7ff",
+                    "on-secondary-fixed-variant": "#354a53",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#d6e3ff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "surface": "#f8f9fa",
+                    "on-primary-fixed-variant": "#00468c",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#526772",
+                    "outline": "#727783",
+                    "surface-bright": "#f8f9fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .tonal-transition-surface-container-low {
+            background-color: rgba(243, 244, 245, 0.8);
+        }
+        .glass-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .inertia-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #c2c6d4 transparent;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-xl shadow-slate-900/5 h-16 flex justify-between items-center px-8 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-slate-900 dark:text-white font-headline tracking-tight">Clinical Editorial</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-headline font-bold tracking-tight text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1" href="#">Trials</a>
+<a class="font-headline font-bold tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">Investigators</a>
+<a class="font-headline font-bold tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">Sites</a>
+<a class="font-headline font-bold tracking-tight text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 ring-2 ring-surface-container">
+<img alt="Researcher Profile" data-alt="professional headshot of a clinical researcher in a lab setting with soft focus medical equipment in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhBwzhPIMNTk2LALh319yqrLmSMUoWhGhQ-Qi3uujCW8N4LaQ5f5f1jqce-3d5Mgg1ra3tTWXs5TGMk1ZXoX91irZNRKezMYg7VI7EoAbbTyFsNGNHrPi8eaVoCkgYmX6ffjozgMgkvmcXLCyHyt56Q5SD5SIsNqG-PrTu2glN5uE8B0wfhQ2j0rgmBgOjh06Dhl6SP_rCwgAA1pcha8P3ThYLTRYMu_sPXIFKwRO1KxlANJrBvn0Bq_XnBFbxXCaCQ7TPlSMWuh6S"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-slate-50 dark:bg-slate-950 flex flex-col p-4 gap-2 border-r border-slate-200 dark:border-slate-800 hidden lg:flex">
+<div class="mb-6 px-2">
+<h2 class="font-headline text-lg font-bold text-on-surface">Search Filters</h2>
+<p class="text-xs text-on-surface-variant font-medium opacity-70">Refine Clinical Data</p>
+</div>
+<nav class="flex-1 space-y-1 inertia-scroll">
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[20px]">public</span>
+                    Geography
+                </button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                    Date Range
+                </button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[20px]">science</span>
+                    Trial Phase
+                </button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[20px]">business</span>
+                    Sponsor Type
+                </button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[20px]">group_add</span>
+                    Recruitment
+                </button>
+</nav>
+<button class="mt-4 bg-primary text-on-primary py-2.5 rounded-md font-bold text-sm hover:opacity-90 transition-opacity">
+                Apply Filters
+            </button>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+                    Documentation
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                    Support
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 p-8 md:p-12 lg:p-20 flex flex-col items-center justify-start min-h-screen">
+<!-- Hero Search Area -->
+<section class="w-full max-w-4xl text-center space-y-12 mb-20">
+<div class="space-y-4">
+<h1 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tight text-on-surface text-balance">
+                        Peer-Verified Clinical <span class="text-primary italic">Intelligence</span>
+</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl mx-auto font-body">
+                        Access the world's most comprehensive repository of clinical trial data, mapped for researchers and clinical operators.
+                    </p>
+</div>
+<!-- Central Search Bar (Google/Brave Style) -->
+<div class="relative group max-w-3xl mx-auto">
+<div class="absolute inset-0 bg-primary/5 blur-2xl group-focus-within:bg-primary/10 transition-all rounded-full"></div>
+<div class="relative flex items-center bg-surface-container-lowest border-0 shadow-2xl shadow-slate-900/10 rounded-full px-6 py-4 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-outline mr-4 text-2xl">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-xl font-body placeholder:text-outline/60" placeholder="Search for trials, conditions, or investigators..." type="text"/>
+<div class="flex items-center gap-2 border-l border-outline-variant/30 pl-4 ml-4">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold text-sm shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                                Search
+                            </button>
+</div>
+</div>
+</div>
+<!-- Quick Filters / Data Sources Tags -->
+<div class="flex flex-wrap justify-center gap-3">
+<span class="text-xs uppercase tracking-widest text-outline font-bold py-2 mr-2">Quick Tags:</span>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Oncology</button>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Phase III</button>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Europe</button>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Recruiting</button>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">FDA Approved</button>
+</div>
+</section>
+<!-- Dashboard Bento Grid Content -->
+<section class="w-full max-w-7xl grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Stats Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm border border-outline-variant/5">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Trending Search Insights</h3>
+<p class="text-sm text-on-surface-variant">Real-time analysis of global clinical queries</p>
+</div>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+                            Full Report <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="p-6 bg-surface-container-low rounded-xl border border-transparent hover:border-primary-fixed transition-all">
+<p class="text-[11px] uppercase tracking-widest text-outline font-bold mb-2">Active Trials</p>
+<p class="text-3xl font-headline font-extrabold text-primary">12.4k</p>
+<p class="text-[10px] text-tertiary font-bold mt-1">+12% from last month</p>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl border border-transparent hover:border-primary-fixed transition-all">
+<p class="text-[11px] uppercase tracking-widest text-outline font-bold mb-2">Verified Sites</p>
+<p class="text-3xl font-headline font-extrabold text-primary">8.9k</p>
+<p class="text-[10px] text-tertiary font-bold mt-1">Globally Distributed</p>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl border border-transparent hover:border-primary-fixed transition-all">
+<p class="text-[11px] uppercase tracking-widest text-outline font-bold mb-2">Data Points</p>
+<p class="text-3xl font-headline font-extrabold text-primary">45M</p>
+<p class="text-[10px] text-tertiary font-bold mt-1">Peer-Reviewed</p>
+</div>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="md:col-span-4 bg-primary p-8 rounded-xl shadow-xl shadow-primary/10 text-on-primary flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-white">bolt</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Precision Analytics</h3>
+<p class="text-on-primary-container text-sm leading-relaxed mb-6">
+                            Deploy advanced ML models to predict trial outcomes and recruitment speed based on historical site performance.
+                        </p>
+</div>
+<button class="w-full bg-white text-primary py-3 rounded-md font-bold text-sm hover:bg-blue-50 transition-colors">
+                        Launch Lab Tool
+                    </button>
+</div>
+<!-- Recent Trials List (Editorial Style) -->
+<div class="md:col-span-12 bg-surface-container-low rounded-xl overflow-hidden p-8">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline text-2xl font-bold">Featured Clinical Reports</h3>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container-lowest rounded-full text-outline"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 bg-surface-container-lowest rounded-full text-primary"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-tertiary-container/10 text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Phase III</span>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">New Site</span>
+</div>
+<h4 class="font-headline text-lg font-bold mb-2 leading-tight">Advanced Immunotherapy Response in NSCLC Patients</h4>
+<p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Evaluating the efficacy and safety of novel checkpoint inhibitors in combination with standard chemotherapy...</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<span class="text-[10px] text-outline font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> Basel, CH</span>
+<button class="text-primary text-xs font-bold">Details</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-tertiary-container/10 text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Observational</span>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Recruiting</span>
+</div>
+<h4 class="font-headline text-lg font-bold mb-2 leading-tight">Longitudinal Study on Pediatric Neurodevelopmental Trajectories</h4>
+<p class="text-xs text-on-surface-variant mb-6 line-clamp-2">A decade-long observational study tracking neuro-cognitive markers across diverse socioeconomic backgrounds...</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<span class="text-[10px] text-outline font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> Boston, US</span>
+<button class="text-primary text-xs font-bold">Details</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-tertiary-container/10 text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Phase I</span>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">High Tech</span>
+</div>
+<h4 class="font-headline text-lg font-bold mb-2 leading-tight">CRISPR-Based Intervention for Inherited Retinal Diseases</h4>
+<p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Safety and pharmacokinetics of subretinal delivery of gene-editing components in adult subjects...</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<span class="text-[10px] text-outline font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> London, UK</span>
+<button class="text-primary text-xs font-bold">Details</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-100 dark:border-slate-900 bg-slate-50 dark:bg-slate-950 flex flex-col md:flex-row justify-between items-center px-12 py-8 gap-4">
+<p class="font-label text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            © 2024 The Clinical Editorial Precision Lab. All clinical data is peer-verified.
+        </p>
+<div class="flex gap-8">
+<a class="font-label text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Privacy Policy</a>
+<a class="font-label text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Terms of Service</a>
+<a class="font-label text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Data Ethics</a>
+<a class="font-label text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">API Reference</a>
+</div>
+</footer>
+</body></html>

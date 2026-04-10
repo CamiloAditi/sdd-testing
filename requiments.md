@@ -7,9 +7,9 @@
 
 ## 1. Project Overview
 
-**SiteQ Pro** is a Clinical Trial Management System (CTMS) designed to support the full lifecycle of clinical trials — from protocol setup through participant tracking, data collection, and regulatory reporting.
+**SiteQ Pro** is a Clinical Trial Search Engine (CTSE) designed to search in natural languaje sites (Hospitals and academic centers) or Researchers who can develop investigations — from protocol setup through participant tracking, data collection, and regulatory reporting.
 
-The system will be subject to regulatory audit and must comply with applicable standards (e.g., ICH E6 GCP, 21 CFR Part 11). Because its end users are non-technical clinical staff (coordinators, investigators, monitors), the interface must be highly intuitive and meet **WCAG 2.2 Level AA** accessibility standards as a minimum baseline.
+The system will be subject to regulatory audit and must comply with applicable standards (e.g., ICH E6 GCP, 21 CFR Part 11). Because its end users are non-technical clinical staff  i.e the users (pharmaceutical or CRO (Contract Research Organization) ) search lung cancer and the system parse this in SNOMED code, the interface must be highly intuitive and meet **WCAG 2.2 Level AA** accessibility standards as a minimum baseline.
 
 ---
 
@@ -35,46 +35,49 @@ Each repository has its own build pipeline, test suite, versioning, and release 
 **Purpose:** Bootstrap the web application that clinical staff will use. It must render without errors and include representative views that will be evolved into real screens as the product matures.
 
 **User Story:**
-> As a clinical coordinator, I want to access a web app with a landing page and a dashboard, so that I can understand the structure of the system and begin navigating it.
+> As a pharmaceutical or CRO, I want to access a web app with a login page, a dashboard (Search page) and search result, so that I can understand the structure of the system and begin navigating it.
 
 #### Acceptance Criteria
 
 | ID | Condition | Expectation |
 |---|---|---|
 | AC-01.1 | When the Svelte app is started | It SHALL run without errors in the browser console or terminal |
-| AC-01.2 | When navigating to the root route (`/`) | A **Landing Page** SHALL render, introducing cIrD Pro and its purpose |
-| AC-01.3 | When navigating to the dashboard route (`/dashboard`) | A **Dashboard View** SHALL render with mock/placeholder data |
-| AC-01.4 | When reviewing test coverage reports | Code coverage SHALL meet or exceed **80%** |
+| AC-01.2 | When navigating to the root route (`/`) | A **Login Page** SHALL render with `.mock/placeholder/Login.html` this page AND use OAUTH or Single Sign on (SSO) |
+| AC-01.3 | When navigating to the dashboard route (`/dashboard`) | A **Dashboard View** SHALL render with `.mock/placeholder/dashboard.html` data |
+| AC-01.4 | When navigating to the dashboard route (`/search-result`) | A **Search results View** SHALL render with `.mock/placeholder/search_result.html`data |
+| AC-01.5 | When reviewing test coverage reports | Code coverage SHALL meet or exceed **80%** |
 
 #### Notes
 - Use the **latest stable Svelte version** at time of implementation.
 - Styles MUST be written as **inline styles** (no external CSS frameworks or stylesheet imports).
-- Mock data should reflect realistic clinical trial entities (e.g., trial names, participant counts, status indicators).
+- Mock data should reflect realistic clinical trial entities (e.g., Researchers, Hospitals, Academic centers).
 - All rendered views must meet **WCAG 2.2 Level AA** (sufficient color contrast, keyboard navigability, semantic HTML).
+- All rendered views must follow the `.mock/placeholder/DESIGN.md`
 
 ---
 
-### REQ-02 — Go Backend Setup
+### REQ-02 — Node Backend Setup
 
-**Purpose:** Establish the API server that the frontend will communicate with. It should expose a mocked REST API that can be progressively replaced with real business logic and database integration in future iterations.
+**Purpose:** Establish the Graph Ql server that the frontend will communicate with. It should expose a mocked Grahp Ql and REST API that can be progressively replaced with real business logic and database integration in future iterations.
 
 **User Story:**
-> As a developer, I want a running Go API server that exposes mock REST endpoints, so that the frontend team can integrate against a realistic API contract from day one.
+> As a developer, I want a running Node.js using express.js as framework, API server that exposes mock REST endpoints and Graph ql playground, so that the frontend team can integrate against a realistic API contract from day one.
 
 #### Acceptance Criteria
 
 | ID | Condition | Expectation |
 |---|---|---|
-| AC-02.1 | When the Go app is started | It SHALL run without errors and be reachable at its configured port |
+| AC-02.1 | When the express app is started | It SHALL run without errors and be reachable at its configured port |
 | AC-02.2 | When sending a `GET` request to `/api/v1/trials` | It SHALL respond with a mocked JSON list of clinical trials and HTTP status `200` |
 | AC-02.3 | When sending a `GET` request to `/health` | It SHALL respond with a health check JSON payload and HTTP status `200` |
-| AC-02.4 | When reviewing test coverage reports | Code coverage SHALL meet or exceed **80%** |
+| AC-02.5 | When reviewing test coverage reports | Code coverage SHALL meet or exceed **80%** |
 
 #### Notes
-- Use **Go** as the primary language. Prefer lightweight router options (e.g., `net/http`, `chi`, or `gin`).
+- Use **Node** as the primary language..
 - All endpoints MUST return **JSON** responses with appropriate HTTP status codes.
-- Mock responses should reflect clinical trial domain entities (e.g., trial ID, title, phase, status, site count).
+- Mock responses should reflect clinical trial search (e.g., Researchers, Hospitals, Academic centers, States).
 - CORS must be configured to allow requests from the frontend development origin.
+- Must use DotEnv and set environment variables here as PORT, API keys, etc. separate all enviroments to improve the configurability (i.e., .env (Development), .env.prod (Production), .env.stage)
 
 ---
 
