@@ -1,0 +1,484 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/routes/search-result/+page.svelte</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/routes/search-result</a> +page.svelte</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>130/130</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">50% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>41/82</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>8/8</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>56/56</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;script&gt;
+  import { theme } from '$lib/theme';
+&nbsp;
+  const researchers = [
+    { name: 'Dr. Elena Rodriguez', specialty: 'Hematology-Oncology', sites: 12, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCX5u1zCIvc3CxZ5HYIw9_TwVOZTrLhIWr76wpLIFOtGL39qyZPW8eDNQ-keNV6b8vMbl1sCj9khtGwzxndcBD9E49A0Cnpye2i25d1KOZldnCgfv-I8qu9Hd29l3dcORXPupWm7vtWeJQIIvPYnE98f2Fxf5owX_YWKeQa7ZDSbQdTkKdRQ6Vsb4Fe9PLTApZnosG11OverkLIzIV8yyHhVD3GpAuXjXKVVyM05BqQAxIz9lNrlbfxAlF_8zTK25mtIg48GipBIzrb' },
+    { name: 'Dr. Marcus Vane', specialty: 'Molecular Immunology', sites: 9, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCUyB41JA3XtqmSNamdxA98ELVo_-dp0Ng3Lte2RELo4Q_DGc1UO5USL9GIYL9owX8p4MC6Rvl6TkZU9fvVv3494-b6YlMQW5dWd596H4w_kye2xLngZzLXNPId9M8zbleGMWKZHZk_lgcbdRcRUJ8aoQ85miESfw-vMF2IkA4C-HxJqYa6r8c5LPWEja6KxeI41e43KbestSbxSi6FXWdE9rn2g-0K_Y-9HQAk2T3yHWz-E525Zi-1tjmkfqV6nevzwfs8Pv8GuK-0' },
+    { name: 'Dr. Sarah Jenkins', specialty: 'Cellular Therapy', sites: 7, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDTY0elWe5jlwgKi69onVoRIJSwIDVnHhPxzOB6t2aeklNNWSI3J_tJrxDAoKJqA4jg73B9p2gOtoWxpsiD0NulSpMOqlSATtAUYVPqQYN-cy7ZrHiqW6yDo7377NdLSXo8dRle6rZbINLeyWsRzDKh2JM9Z_4opoNFUO6VYaUtZBG_WfGgJtIF_wlWG8Nic6RgycmMF87jh8SDmTLVaf7BfzuQxIUDl9pbaE8EmdTnN4SPZG9JvyJHDmkt6FBxvRWvBc4eOO7xxFCR' }
+  ];
+&nbsp;
+  const sites = [
+    { name: 'MD Anderson Cancer Center', location: 'Houston, TX', capacity: 88, level: 'Level A' },
+    { name: 'Mayo Clinic Research Hub', location: 'Rochester, MN', capacity: 64, level: 'Level A+' }
+  ];
+&lt;/script&gt;
+&nbsp;
+&lt;svelte:head&gt;
+  &lt;title&gt;Search Results | Clinical Editorial&lt;/title&gt;
+&lt;/svelte:head&gt;
+&nbsp;
+&lt;div style="background-color: {theme.colors.background<span class="branch-1 cbranch-no" title="branch not covered" >}; min-height: 100vh; font-family: {t</span>heme.fonts.body<span class="branch-1 cbranch-no" title="branch not covered" >}; color: {t</span>heme.colors.onSurface<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;</span>
+  &lt;!-- TopNavBar --&gt;
+  &lt;nav style="position: fixed; top: 0; width: 100%; z-index: 50; background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); display: flex; justify-content: space-between; align-items: center; px: 2rem; h: 4rem; padding: 0 2rem;"&gt;
+    &lt;div style="display: flex; align-items: center; gap: 2rem;"&gt;
+      &lt;span style="font-size: 1.25rem; font-weight: 800; font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; letter-spacing: -0.025em; color: #0f172a;"&gt;Clinical Editorial&lt;/span&gt;</span>
+      &lt;div style="display: flex; gap: 1.5rem; align-items: center;"&gt;
+        &lt;a href="/#" style="color: #1d4ed8; border-bottom: 2px solid #1d4ed8; padding-bottom: 0.25rem; font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; font-weight: 700; text-decoration: none;"&gt;Trials&lt;/a&gt;</span>
+        &lt;a href="/#" style="color: #64748b; font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; font-weight: 700; text-decoration: none;"&gt;Investigators&lt;/a&gt;</span>
+        &lt;a href="/#" style="color: #64748b; font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; font-weight: 700; text-decoration: none;"&gt;Sites&lt;/a&gt;</span>
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style="display: flex; align-items: center; gap: 1rem;"&gt;
+      &lt;img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4n5lNqbs-bmrt0okNkGgao-lT-emHj6sHyMM-EDkXiuBxqmO14zJbKBXG-W-9mWZL3GqxnB97tUaBZf0DUmoRyMnuUU3HrsCt4210fZLgJqjpQbtsi0RyrWsM4lcOZfK42fl7mKu9EdCNU5l8CZQfR7gazc5SY2pAphlAtPPPv1Uf1gBWjHnwzqtsLtMHkglctamILbMrJAS7r0-4toUR9pnV9j0o528iHN-h_Nk04WkJP8kNJU3NeHMJQWZIaRToeVbj2I9s95H_" alt="Profile" style="width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid rgba(194, 198, 212, 0.3);" /&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&nbsp;
+  &lt;main style="padding-top: 6rem; padding-bottom: 3rem; padding-left: 2rem; padding-right: 2rem; max-width: 80rem; margin: 0 auto;"&gt;
+    &lt;!-- Search Summary --&gt;
+    &lt;section style="margin-bottom: 2.5rem;"&gt;
+      &lt;div style="display: flex; flex-direction: column; gap: 1.5rem;"&gt;
+        &lt;div&gt;
+          &lt;nav style="display: flex; margin-bottom: 0.5rem;"&gt;
+            &lt;span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: {theme.colors.outline<span class="branch-1 cbranch-no" title="branch not covered" >}; font-weight: 500;"&gt;Search &amp;gt; Oncology &amp;gt; Phase III&lt;/span&gt;</span>
+          &lt;/nav&gt;
+          &lt;h1 style="font-size: 1.875rem; font-weight: 800; font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; color: {t</span>heme.colors.onSurface<span class="branch-1 cbranch-no" title="branch not covered" >}; letter-spacing: -0.025em; margin-bottom: 0.5rem;"&gt;Clinical Trial Search Results&lt;/h1&gt;</span>
+          &lt;p style="color: {theme.colors.onSurfaceVariant<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;Showing &lt;s</span>pan style="font-weight: 700; color: {theme.colors.primary<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;1,248&lt;/span&gt; active protocols across Global Research Centers.&lt;/p&gt;</span>
+        &lt;/div&gt;
+        &lt;div style="display: flex; flex-wrap: wrap; gap: 0.5rem;"&gt;
+          &lt;div style="background-color: {theme.colors.primary<span class="branch-1 cbranch-no" title="branch not covered" >}; color: {t</span>heme.colors.onPrimary<span class="branch-1 cbranch-no" title="branch not covered" >}; padding: 0.375rem 0.75rem; border-radius: {t</span>heme.radius.lg<span class="branch-1 cbranch-no" title="branch not covered" >}; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem;"&gt;</span>
+            &lt;span&gt;Phase III&lt;/span&gt;
+            &lt;span class="material-symbols-outlined" style="font-size: 1rem;"&gt;close&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div style="background-color: {theme.colors.secondaryContainer<span class="branch-1 cbranch-no" title="branch not covered" >}; color: {t</span>heme.colors.onSecondaryContainer<span class="branch-1 cbranch-no" title="branch not covered" >}; padding: 0.375rem 0.75rem; border-radius: {t</span>heme.radius.lg<span class="branch-1 cbranch-no" title="branch not covered" >}; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem;"&gt;</span>
+            &lt;span&gt;United States&lt;/span&gt;
+            &lt;span class="material-symbols-outlined" style="font-size: 1rem;"&gt;close&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+&nbsp;
+    &lt;!-- Lists Section --&gt;
+    &lt;section style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;"&gt;
+      &lt;!-- Key Investigators --&gt;
+      &lt;div&gt;
+        &lt;div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;"&gt;
+          &lt;h2 style="font-size: 1.25rem; font-weight: 800; font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; letter-spacing: -0.025em;"&gt;Key Investigators&lt;/h2&gt;</span>
+          &lt;span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: {theme.colors.primary<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;Top Ranked&lt;/span&gt;</span>
+        &lt;/div&gt;
+        &lt;div style="display: flex; flex-direction: column; gap: 0.75rem;"&gt;
+          {#each researchers as res}
+            &lt;div style="background-color: {theme.colors.surfaceContainerLowest<span class="branch-1 cbranch-no" title="branch not covered" >}; padding: 1rem; border-radius: {t</span>heme.radius.xl<span class="branch-1 cbranch-no" title="branch not covered" >}; display: flex; align-items: center; gap: 1rem; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);"&gt;</span>
+              &lt;img src={res.image} alt={res.name} style="width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover;" /&gt;
+              &lt;div style="flex: 1;"&gt;
+                &lt;h4 style="font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; font-weight: 700; color: {t</span>heme.colors.onSurface<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;{r</span>es.name}&lt;/h4&gt;
+                &lt;p style="font-size: 0.75rem; color: {theme.colors.onSurfaceVariant<span class="branch-1 cbranch-no" title="branch not covered" >}; font-weight: 500;"&gt;{r</span>es.specialty}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div style="text-align: right;"&gt;
+                &lt;span style="display: block; font-size: 1.125rem; font-weight: 800; color: {theme.colors.primary<span class="branch-1 cbranch-no" title="branch not covered" >}; font-family: {t</span>heme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;{r</span>es.sites}&lt;/span&gt;
+                &lt;span style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: {theme.colors.outline<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;Active Trials&lt;/span&gt;</span>
+              &lt;/div&gt;
+            &lt;/div&gt;
+          {/each}
+        &lt;/div&gt;
+      &lt;/div&gt;
+&nbsp;
+      &lt;!-- Top Sites --&gt;
+      &lt;div&gt;
+        &lt;div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;"&gt;
+          &lt;h2 style="font-size: 1.25rem; font-weight: 800; font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; letter-spacing: -0.025em;"&gt;Top Institutions&lt;/h2&gt;</span>
+          &lt;span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #005151;"&gt;High Capacity&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div style="display: flex; flex-direction: column; gap: 0.75rem;"&gt;
+          {#each sites as site}
+            &lt;div style="background-color: {theme.colors.surfaceContainerLowest<span class="branch-1 cbranch-no" title="branch not covered" >}; padding: 1.25rem; border-radius: {t</span>heme.radius.xl<span class="branch-1 cbranch-no" title="branch not covered" >}; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);"&gt;</span>
+              &lt;div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;"&gt;
+                &lt;div&gt;
+                  &lt;h4 style="font-family: {theme.fonts.headline<span class="branch-1 cbranch-no" title="branch not covered" >}; font-weight: 700; color: {t</span>heme.colors.onSurface<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;{s</span>ite.name}&lt;/h4&gt;
+                  &lt;div style="display: flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; color: {theme.colors.onSurfaceVariant<span class="branch-1 cbranch-no" title="branch not covered" >};"&gt;</span>
+                    &lt;span class="material-symbols-outlined" style="font-size: 0.875rem;"&gt;location_on&lt;/span&gt;
+                    &lt;span&gt;{site.location}&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;span style="background-color: {theme.colors.tertiaryContainer<span class="branch-1 cbranch-no" title="branch not covered" >}; color: {t</span>heme.colors.onPrimary<span class="branch-1 cbranch-no" title="branch not covered" >}; padding: 0.125rem 0.5rem; border-radius: {t</span>heme.radius.md<span class="branch-1 cbranch-no" title="branch not covered" >}; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;"&gt;{s</span>ite.level}&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;"&gt;
+                &lt;div style="flex: 1;"&gt;
+                  &lt;div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: {theme.colors.outline<span class="branch-1 cbranch-no" title="branch not covered" >}; text-transform: uppercase; margin-bottom: 0.25rem;"&gt;</span>
+                    &lt;span&gt;Patient Capacity&lt;/span&gt;
+                    &lt;span&gt;{site.capacity<span class="branch-1 cbranch-no" title="branch not covered" >}% Full&lt;/span&gt;</span>
+                  &lt;/div&gt;
+                  &lt;div style="height: 0.375rem; width: 100%; background-color: {theme.colors.surfaceContainerLow<span class="branch-1 cbranch-no" title="branch not covered" >}; border-radius: 9999px; overflow: hidden;"&gt;</span>
+                    &lt;div style="height: 100%; background-color: #005151; width: {site.capacity<span class="branch-1 cbranch-no" title="branch not covered" >}%;"&gt;&lt;/div&gt;</span>
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          {/each}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&nbsp;
+  &lt;!-- Footer --&gt;
+  &lt;footer style="width: 100%; border-top: 1px solid #f1f5f9; background-color: #f8fafc; padding: 2rem 3rem; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 1rem;"&gt;
+    &lt;p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #64748b;"&gt;
+      © 2024 The Clinical Editorial Precision Lab. All clinical data is peer-verified.
+    &lt;/p&gt;
+    &lt;div style="display: flex; gap: 2rem;"&gt;
+      &lt;a style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; text-decoration: none;" href="/#"&gt;Privacy Policy&lt;/a&gt;
+      &lt;a style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; text-decoration: none;" href="/#"&gt;Terms of Service&lt;/a&gt;
+      &lt;a style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; text-decoration: none;" href="/#"&gt;Data Ethics&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-04-10T19:23:35.920Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    
