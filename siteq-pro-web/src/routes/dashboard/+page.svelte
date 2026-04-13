@@ -1,5 +1,16 @@
 <script>
   import { theme } from '$lib/theme';
+  import { performSearch } from '$lib/search.svelte';
+  import { goto } from '$app/navigation';
+  import { env } from '$env/dynamic/public';
+
+  let searchQuery = $state('');
+
+  async function handleSearch() {
+    const apiUrl = env.PUBLIC_API_URL || 'http://localhost:4000/graphql';
+    await performSearch(searchQuery, apiUrl);
+    goto('/search-result');
+  }
 </script>
 
 <svelte:head>
@@ -65,8 +76,17 @@
           <div style="position: absolute; inset: 0; background-color: rgba(0, 71, 141, 0.05); filter: blur(24px); border-radius: 9999px;"></div>
           <div style="position: relative; display: flex; align-items: center; background-color: {theme.colors.surfaceContainerLowest}; border-radius: 9999px; padding: 1rem 1.5rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);">
             <span class="material-symbols-outlined" style="color: {theme.colors.outline}; font-size: 1.5rem; margin-right: 1rem;">search</span>
-            <input style="flex: 1; background: transparent; border: none; outline: none; font-size: 1.25rem; font-family: {theme.fonts.body};" placeholder="Search for trials, conditions, or investigators..." type="text" />
-            <button style="background-color: {theme.colors.primary}; color: {theme.colors.onPrimary}; padding: 0.625rem 1.5rem; border-radius: 9999px; font-weight: 700; border: none; font-size: 0.875rem; cursor: pointer; margin-left: 1rem;">
+            <input 
+              bind:value={searchQuery}
+              onkeydown={(e) => e.key === 'Enter' && handleSearch()}
+              style="flex: 1; background: transparent; border: none; outline: none; font-size: 1.25rem; font-family: {theme.fonts.body};" 
+              placeholder="Search for trials, conditions, or investigators..." 
+              type="text" 
+            />
+            <button 
+              onclick={handleSearch}
+              style="background-color: {theme.colors.primary}; color: {theme.colors.onPrimary}; padding: 0.625rem 1.5rem; border-radius: 9999px; font-weight: 700; border: none; font-size: 0.875rem; cursor: pointer; margin-left: 1rem;"
+            >
               Search
             </button>
           </div>
